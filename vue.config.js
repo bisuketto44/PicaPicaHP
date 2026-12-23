@@ -3,10 +3,9 @@ const {
   routes
 } = require('./src/router');
 
-var sitemapRoutes = routes.map(x => {
-  x.path = `/#/${x.path}`;
-  return x;
-})
+var sitemapRoutes = routes.map(x => ({
+  path: `/#${x.path}`
+}))
 
 module.exports = {
   outputDir: 'docs',

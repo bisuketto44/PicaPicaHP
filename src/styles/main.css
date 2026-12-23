@@ -1,0 +1,370 @@
+/* サイト共通のデザイン。色を変えたいときは :root の値だけ直せばOK */
+:root {
+  --ink: #1e2a36; /* 文字 */
+  --ink-soft: #4d5a66; /* 補足の文字 */
+  --line: #d9dfe3; /* 罫線 */
+  --blue: #17557a; /* 市役所店・フッター・リンク */
+  --yellow: #ffcb3d; /* 空港店・トップ */
+  --yellow-pale: #fff5d1; /* 薄い帯 */
+  --radius: 14px;
+  --gutter: max(20px, 5vw);
+  --script: "Yellowtail", "Brush Script MT", cursive; /* 英字の飾り文字 */
+  --wave-h: clamp(18px, 3.4vw, 48px);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C150 4 300 4 470 28S800 62 960 34 1140 10 1200 18V60H0Z'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic",
+    "Meiryo", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.4;
+  font-weight: 700;
+  word-break: keep-all; /* 見出しが単語の途中で折れにくいように */
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---- 帯(セクション) ---- */
+.band {
+  padding: clamp(44px, 6vw, 84px) var(--gutter);
+}
+
+/* 色つきの帯は、上下の端が波の形になる */
+.band-pale {
+  position: relative;
+  margin: var(--wave-h) 0;
+  background: var(--yellow-pale);
+}
+
+.band-pale::before,
+.band-pale::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: var(--wave-h);
+  background: inherit;
+  -webkit-mask: var(--wave) center / 100% 100% no-repeat;
+  mask: var(--wave) center / 100% 100% no-repeat;
+}
+
+.band-pale::before {
+  bottom: calc(100% - 1px);
+}
+
+.band-pale::after {
+  top: calc(100% - 1px);
+  transform: rotate(180deg);
+}
+
+/* 見出しの上の飾り文字。<h2 data-en="Menu"> のように書く */
+.band h2[data-en]::before {
+  content: attr(data-en);
+  content: attr(data-en) / "";
+  display: block;
+  margin-bottom: 2px;
+  color: #eda900;
+  font-family: var(--script);
+  font-size: 1.35em;
+  font-weight: 400;
+  line-height: 1.1;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+}
+
+/* スクロールで見えてきたときの動き */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.reveal-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.band h2 {
+  margin: 0 0 28px;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.band h2 small {
+  display: inline-block;
+  margin-left: 0.8em;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.band h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.lead {
+  max-width: 42em;
+  margin-bottom: 28px;
+}
+
+.after {
+  max-width: 42em;
+  margin-top: 28px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+/* ---- ボタン ---- */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 8px 24px;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  color: var(--blue);
+  background: #fff;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.btn-main {
+  color: #fff;
+  background: var(--blue);
+}
+
+.btn {
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+
+/* ---- 項目と内容の表 ---- */
+.facts {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--line);
+}
+
+/* ---- 写真の並び ---- */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.photos-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photos-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 1枚おきに少し下げる */
+.photos > :nth-child(even) {
+  position: relative;
+  top: 32px;
+}
+
+.photos {
+  padding-bottom: 32px;
+}
+
+/* 2枚組は重ねて見せる */
+.photos-2 {
+  display: flex;
+  gap: 0;
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+.photos-2 > * {
+  flex: none;
+  width: 56%;
+}
+
+.photos.photos-2 > :nth-child(even) {
+  top: 72px;
+  margin-left: -12%;
+}
+
+.photos-2 {
+  padding-bottom: 72px;
+}
+
+.photos.photos-2 > :nth-child(even) img {
+  box-shadow: 0 0 0 8px var(--around, #fff);
+}
+
+.band-pale .photos-2 {
+  --around: var(--yellow-pale);
+}
+
+/* ---- スマホ・タブレット ---- */
+@media (max-width: 820px) {
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos,
+  .photos-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .photos-2 {
+    gap: 0;
+  }
+
+  .map {
+    height: 320px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    font-size: 16px;
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band h2 small {
+    display: block;
+    margin: 4px 0 0;
+  }
+}
+
+/* 店舗案内の流れる写真の余白 */
+.top-stream {
+  padding: clamp(36px, 5vw, 64px) 0 12px;
+}
+
+.intro + .stream {
+  padding-bottom: 12px;
+}
+
+.intro.band {
+  padding-bottom: 8px;
+}
+
+@media (max-width: 820px) {
+  .photos > :nth-child(even) {
+    top: 20px;
+  }
+
+  .photos {
+    padding-bottom: 20px;
+  }
+
+  .photos.photos-2 > :nth-child(even) {
+    top: 48px;
+  }
+
+  .photos-2 {
+    padding-bottom: 48px;
+  }
+}
+
+/* 3列のときは真ん中の列だけ下げる(名前と下の写真が重ならないように) */
+@media (min-width: 821px) {
+  .photos.photos-3 > :nth-child(even) {
+    top: 0;
+  }
+
+  .photos.photos-3 > :nth-child(3n + 2) {
+    position: relative;
+    top: 32px;
+  }
+}
