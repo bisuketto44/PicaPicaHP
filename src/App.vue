@@ -1,171 +1,193 @@
 <template>
   <div class="app">
-    <div class="nav">
-      <div>
-        <router-link to="/">
-          <img
-            alt="picapicalogo"
-            src="./assets/PicapicaLogo-removebg-preview.png"
-        /></router-link>
-        <div class="selecter">
-          <router-link to="/">ゆるり福祉会</router-link> |
-          <router-link to="/store1">空港店</router-link> |
-          <router-link to="/store2">市役所店</router-link>
+    <header class="site-head">
+      <router-link to="/" class="logo">
+        <img
+          alt="社会福祉法人ゆるり福祉会 Pica Pica 作業所"
+          src="./assets/PicapicaLogo-removebg-preview.png"
+          width="401"
+          height="101"
+        />
+      </router-link>
+      <nav aria-label="メインメニュー">
+        <router-link to="/" exact>ゆるり福祉会</router-link>
+        <router-link to="/store1" :class="{ on: $route.meta.store === 1 }"
+          >空港店</router-link
+        >
+        <router-link to="/store2" :class="{ on: $route.meta.store === 2 }"
+          >市役所店</router-link
+        >
+      </nav>
+    </header>
+
+    <main><router-view @hook:mounted="onPage"></router-view></main>
+
+    <footer class="site-foot">
+      <div class="inner">
+        <div>
+          <h2>社会福祉法人ゆるり福祉会</h2>
+          <p>就労継続支援B型 Pica Pica 作業所</p>
+        </div>
+        <div>
+          <h2>空港店</h2>
+          <p>
+            大阪府八尾市空港1-146-2<br />
+            <a href="tel:0729977475">072-997-7475</a>
+          </p>
+          <sns-links :store="1" plain />
+        </div>
+        <div>
+          <h2>市役所店</h2>
+          <p>
+            大阪府八尾市本町1丁目1番1号 八尾市役所地下1階<br />
+            <a href="tel:0729999922">072-999-9922</a>
+          </p>
+          <sns-links :store="2" plain />
         </div>
       </div>
-    </div>
-    <div class="maincontent"><router-view></router-view></div>
-    <div class="footer">© 2022 社会福祉法人ゆるり福祉会 Pica Pica</div>
+      <p class="copy">© 2022 社会福祉法人ゆるり福祉会 Pica Pica</p>
+    </footer>
   </div>
 </template>
 
 <script>
+import SnsLinks from "./components/SnsLinks.vue";
+import { reveal } from "./motion";
+
+export default {
+  components: { SnsLinks },
+  methods: {
+    // ページを開くたびに「ふわっと表示」を準備する
+    onPage() {
+      this.$nextTick(() => reveal(this.$el));
+    },
+  },
+};
 </script>
 
-
-<style>
-/* id = # class = . で指定する */
-
-* {
-  box-sizing: border-box;
-}
-
+<style scoped>
 .app {
-  min-height: 100vh; /* ←コンテンツの高さの最小値＝ブラウザの高さに指定 */
-  position: relative; /* ←相対位置 */
-  padding-bottom: 70px; /* ←フッターの高さを指定 */
-  box-sizing: border-box;
-
-  margin: 0;
-  font-family: "Lato", "Hiragino Maru Gothic ProN", "ヒラギノ角ゴ ProN W3",
-    "sans-serif", "sans-serif";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  margin: 0 auto;
-
-  width: 100%;
-}
-
-.footer {
-  position: absolute; /* ←絶対位置 */
   display: flex;
-  justify-content: center;
-  align-items: center;
-
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;
-
-  font-size: 14px;
-  letter-spacing: 2px;
-  color: #444344;
-  font-weight: bold;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-/* HTMLの幅を固定するとそこに合わせないとダメ */
+main {
+  flex: 1;
+}
 
-.nav {
-  padding: 15px;
-  /* z-indexを10に指定してください */
-  width: 100%;
-  height: 110px;
-  background-color: rgba(255, 255, 255, 0.5);
-  position: fixed;
+.site-head {
+  position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1.5px solid rgba(85, 82, 82, 0.425);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px max(20px, calc((100vw - 1120px) / 2));
+  background: #fff;
 }
 
-body {
-  margin: 0;
-  font-family: "Lato", "Hiragino Maru Gothic ProN", "ヒラギノ角ゴ ProN W3",
-    "sans-serif", "sans-serif";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  margin: 0 auto;
+.logo img {
+  width: 230px;
+  height: auto;
 }
 
-.nav img {
-  width: 300.75px;
-  height: 75.75px;
+.site-head nav {
+  display: flex;
+  gap: 8px;
 }
 
-.selecter {
-  font-weight: bold;
-  float: right;
-  padding-top: 40px;
-}
-
-.selecter a {
-  color: #312f31;
+.site-head nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
 }
 
-/* メインコンテンツの背景色を決定します */
-.maincontent {
-  margin-top: 110px;
-  background: #eeeeee;
-  padding-top: 0px;
+.site-head nav a:hover {
+  background: var(--yellow-pale);
 }
 
-.nav a.router-link-exact-active {
-  color: #52ca62;
+.site-head nav a.router-link-exact-active,
+.site-head nav a.on {
+  background: var(--yellow);
 }
 
-@media (min-width: 1921px) {
-  .app {
-    width: 1300px;
-    min-width: 1300px;
-  }
-  .nav {
-    width: 1300px;
-    min-width: 1300px;
-  }
+.site-foot {
+  padding: 44px var(--gutter) 24px;
+  color: #fff;
+  background: var(--blue);
 }
 
-@media (max-width: 1920px) {
-  .app {
-    width: 1903px;
-    min-width: 1903px;
-  }
-  .nav {
-    width: 1903px;
-    min-width: 1903px;
-  }
-  .selecter {
-    font-weight: bold;
-    float: right;
-    padding-top: 35px;
-    font-size: 20px;
-  }
+.site-foot .inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
 
-@media (max-width: 1919px) {
-  .app {
-    width: 1200px;
-    min-width: 1200px;
-  }
-  .nav {
-    width: 1200px;
-    min-width: 1200px;
-  }
+.site-foot h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
 }
 
-@media (max-width: 900px) {
-  .app {
-    width: 900px;
-    min-width: 900px;
+.site-foot p {
+  font-size: 15px;
+}
+
+.site-foot a {
+  display: inline-block;
+  padding: 6px 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.site-foot >>> .sns-plain a {
+  display: inline-block;
+  padding: 6px 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.site-foot .copy {
+  margin: 32px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .site-head {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 12px;
   }
-  .nav {
-    width: 900px;
-    min-width: 900px;
+
+  .logo img {
+    width: 180px;
   }
-  .selecter {
-    font-weight: bold;
-    float: right;
-    padding-top: 30px;
-    font-size: 27px;
+
+  .site-head nav {
+    width: 100%;
+    max-width: 460px;
+    gap: 4px;
+  }
+
+  .site-head nav a {
+    flex: 1 1 auto;
+    padding: 0 8px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .site-foot .inner {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>
