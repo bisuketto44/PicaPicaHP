@@ -1,11 +1,6 @@
 require = require('esm')(module);
-const {
-  routes
-} = require('./src/router');
-
-var sitemapRoutes = routes.map(x => ({
-  path: `/#${x.path}`
-}))
+const { routes } = require('./src/router');
+const { siteUrl } = require('./src/site');
 
 module.exports = {
   outputDir: 'docs',
@@ -13,8 +8,8 @@ module.exports = {
   publicPath: './',
   pluginOptions: {
     sitemap: {
-      baseURL: 'https://master--picapicahp.netlify.app',
-      routes: sitemapRoutes,
+      baseURL: siteUrl,
+      routes: routes.map(x => ({ path: x.path })),
     }
   }
 }
