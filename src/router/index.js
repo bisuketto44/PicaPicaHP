@@ -94,6 +94,9 @@ const base = inBrowser && location.hostname.endsWith('github.io') ? '/PicaPicaHP
 // 以前のアドレス(/#/store1 など)で来た人を、新しいアドレス(/store1)に案内する
 if (inBrowser && location.hash.startsWith('#/')) {
   history.replaceState(null, '', base + location.hash.slice(2))
+} else if (inBrowser && location.pathname.endsWith('.html')) {
+  // /store1.html と開かれたときも /store1 として表示する
+  history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, ''))
 }
 
 const router = new Router({
