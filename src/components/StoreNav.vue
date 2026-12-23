@@ -84,4 +84,16 @@ export default {
     font-size: 14px;
   }
 }
+
+/* とても小さいスマホでもタブを1行に収める */
+@media (max-width: 350px) {
+  .inner {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .store-nav a {
+    font-size: 13px;
+  }
+}
 </style>

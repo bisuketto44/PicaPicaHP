@@ -368,3 +368,24 @@ button:focus-visible {
     top: 32px;
   }
 }
+/* ---- 画面幅ごとの細かな調整 ---- */
+/* 2列の中の時間表示は、いつも見出しの下に置く */
+.two-col h2 small {
+  display: block;
+  margin: 4px 0 0;
+}
+
+/* 小さめのタブレット・PCでは、表の項目名の幅を詰める */
+@media (min-width: 521px) and (max-width: 1023px) {
+  .two-col .facts > div {
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+}
+
+/* スマホで「〜場」」の途中で折れないようにする */
+@media (max-width: 520px) {
+  .intro h2 {
+    font-size: clamp(17px, 5.6vw, 24px);
+  }
+}
