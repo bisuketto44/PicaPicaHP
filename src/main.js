@@ -5,10 +5,10 @@ import './styles/main.css'
 
 Vue.config.productionTip = false
 
-new Vue({
-    router,
-    render: h => h(App)
-}).$mount("#app")
+const app = new Vue({
+  router,
+  render: h => h(App)
+})
 
-
-//↑#なしだとApp.vueを読み込めない
+// ページの中身が読み込めてから差し替える(書き出し済みのHTMLが一瞬消えるのを防ぐ)
+router.onReady(() => app.$mount('#app'))
